@@ -1,0 +1,32 @@
+// Prisma schema (SQLite by default). Switch provider/url for Postgres.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Debate {
+  id        String   @id @default(cuid())
+  motion    String
+  difficulty Int
+  createdAt DateTime @default(now())
+  arguments Argument[]
+}
+
+model Argument {
+  id        String   @id @default(cuid())
+  side      Side
+  content   String
+  debate    Debate   @relation(fields: [debateId], references: [id])
+  debateId  String
+  createdAt DateTime @default(now())
+}
+
+enum Side {
+  pro
+  con
+  moderator
+}
